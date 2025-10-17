@@ -41,6 +41,13 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom gradient definitions */
+  --gradient-sagebase: linear-gradient(135deg, #FAFAFF 0%, #F3F4FF 25%, #E9EBFF 50%, #F3F4FF 75%, #FAFAFF 100%);
+  --gradient-sagebase-subtle: linear-gradient(180deg, #FAFAFF 0%, #F3F4FF 100%);
+  --gradient-sagebase-hero: radial-gradient(ellipse at top, #F3F4FF 0%, #E9EBFF 50%, #FAFAFF 100%);
+  --gradient-sagebase-dark: linear-gradient(135deg, #0A0B1F 0%, #2D1B69 50%, #6C2FFF 100%);
+  --gradient-sagebase-accent: linear-gradient(135deg, #6C2FFF 0%, #7C3FFF 50%, #8B4FFF 100%);
 }
 
 :root {
@@ -118,5 +125,74 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Custom gradient utility classes */
+@layer utilities {
+  .bg-gradient-sagebase {
+    background: var(--gradient-sagebase);
+  }
+  .bg-gradient-sagebase-subtle {
+    background: var(--gradient-sagebase-subtle);
+  }
+  .bg-gradient-sagebase-hero {
+    background: var(--gradient-sagebase-hero);
+  }
+  .bg-gradient-sagebase-dark {
+    background: var(--gradient-sagebase-dark);
+  }
+  .bg-gradient-sagebase-accent {
+    background: var(--gradient-sagebase-accent);
+  }
+  
+  /* Animated gradient background */
+  .animated-gradient {
+    background: linear-gradient(-45deg, #FAFAFF, #F3F4FF, #E9EBFF, #F3F4FF);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  /* Floating animation for bokeh effects */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+  /* Pulse animation for CTA buttons */
+  .pulse-animation {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
   }
 }
