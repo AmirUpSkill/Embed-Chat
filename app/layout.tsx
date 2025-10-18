@@ -17,6 +17,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sagebase - Your Software Team's Living Knowledge Base",
   description: "Stop losing knowledge. Stop wasting time searching. Sagebase automatically captures, filters, stores, and delivers the knowledge your team needs—effortlessly.",
+  icons: {
+    icon: '/SageBase.png',
+    shortcut: '/SageBase.png',
+    apple: '/SageBase.png',
+  }
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
