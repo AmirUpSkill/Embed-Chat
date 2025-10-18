@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 
 interface HeroSectionProps {
   setCurrentSection: (section: string) => void;
+  onBookDemoClick: () => void;
 }
 
-export function HeroSection({ setCurrentSection }: HeroSectionProps) {
+export function HeroSection({ setCurrentSection, onBookDemoClick }: HeroSectionProps) {
   return (
     <section id="hero" className="relative pt-40 pb-20 px-6 overflow-hidden animated-gradient">
       {/* --- Animated gradient background --- */}
@@ -39,7 +40,7 @@ export function HeroSection({ setCurrentSection }: HeroSectionProps) {
           <Button
             variant="outline"
             className="bg-white/80 backdrop-blur-sm hover:bg-gray-50 text-gray-900 rounded-full px-8 py-6 text-lg font-semibold border-2 border-gray-200"
-            onClick={() => setCurrentSection("book-demo")}
+            onClick={onBookDemoClick}
           >
             Book Demo
           </Button>
